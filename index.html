@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasso Lubumbashi | Communauté Automobile à Lubumbashi</title>
+  <meta name="description" content="Rasso Lubumbashi, communauté automobile à Lubumbashi en RDC. Rassemblements auto/moto, événements, billetterie, inscriptions véhicules, sponsors, exposants et sécurité routière.">
+
+  <style>
+    :root {
+      --black: #050505;
+      --black-soft: #101010;
+      --black-card: #151515;
+      --red: #e30613;
+      --red-dark: #9b0009;
+      --white: #ffffff;
+      --gray: #b8b8b8;
+      --metal: #2b2f33;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      --radius: 22px;
+      --transition: 0.35s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      max-width: 1240px;
+      margin: auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #111, #000);
+      border: 2px solid var(--red);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 30px rgba(227, 6, 19, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 30px;
+      height: 12px;
+      border: 3px solid var(--white);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      border-bottom: 0;
+      position: absolute;
+      top: 14px;
+    }
+
+    .brand-mark::after {
+      content: "";
+      width: 34px;
+      height: 4px;
+      background: var(--red);
+      position: absolute;
+      bottom: 14px;
+      border-radius: 4px;
+    }
+
+    .brand span {
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      border: 0;
+      background: transparent;
+      color: var(--gray);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.88rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--white);
+      background: rgba(227, 6, 19, 0.16);
+    }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white);
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--white);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      margin: 5px auto;
+      transition: var(--transition);
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 140px 18px 70px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background-position: center;
+      background-size: cover;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.92), rgba(0,0,0,0.62), rgba(0,0,0,0.45)),
+        radial-gradient(circle at 75% 30%, rgba(227, 6, 19, 0.38), transparent 36%);
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 2;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: auto;
+      width: 100%;
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 6, 19, 0.5);
+      background: rgba(227, 6, 19, 0.12);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-bottom: 18px;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--red);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 7.2rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -4px;
+      max-width: 820px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #e5e5e5;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions,
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 16px 35px rgba(227, 6, 19, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      background: #ff1323;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red);
+      background: rgba(227, 6, 19, 0.16);
+      transform: translateY(-4px);
+    }
+
+    .hero-panel {
+      border: 1px solid var(--border);
+      background: rgba(10, 10, 10, 0.66);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 170px;
+      height: 170px;
+      background: var(--red);
+      filter: blur(90px);
+      opacity: 0.55;
+    }
+
+    .panel-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-list {
+      display: grid;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--gray);
+    }
+
+    .panel-list strong {
+      color: var(--white);
+    }
+
+    section {
+      padding: 90px 18px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: auto;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    .section-label {
+      color: var(--red);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+
+    .section-text {
+      color: var(--gray);
+      max-width: 640px;
+    }
+
+    .image-marquee-wrap {
+      padding: 35px 0;
+      background: linear-gradient(180deg, #050505, #0d0d0d);
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .marquee-row {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      margin: 16px 0;
+      animation: marqueeLeft 36s linear infinite;
+    }
+
+    .marquee-row.reverse {
+      animation: marqueeRight 38s linear infinite;
+    }
+
+    .marquee-img {
+      width: 260px;
+      height: 150px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+      position: relative;
+      background: var(--black-card);
+    }
+
+    .marquee-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1) contrast(1.08);
+      transition: var(--transition);
+    }
+
+    .marquee-img:hover img {
+      transform: scale(1.08);
+    }
+
+    @keyframes marqueeLeft {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes marqueeRight {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(227, 6, 19, 0.18), transparent 36%);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(227, 6, 19, 0.45);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--gray);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .stat-card {
+      min-height: 150px;
+    }
+
+    .stat-number {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-card p {
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 0.82rem;
+    }
+
+    .event-feature {
+      background:
+        linear-gradient(120deg, rgba(0,0,0,0.88), rgba(0,0,0,0.62)),
+        url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      overflow: hidden;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .time-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      line-height: 1;
+    }
+
+    .time-box span {
+      color: var(--gray);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .image-card {
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      min-height: 460px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .image-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.8), transparent 55%);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--red), transparent);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .timeline-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--red);
+      border: 6px solid #250004;
+      box-shadow: 0 0 28px rgba(227, 6, 19, 0.5);
+      z-index: 1;
+    }
+
+    .timeline-content {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .timeline-content h3 {
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .timeline-content p {
+      color: var(--gray);
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--red);
+      margin: 12px 0;
+    }
+
+    .form-box {
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 900;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 14px 15px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.13);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    option {
+      background: var(--black);
+    }
+
+    .form-note {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin: 14px 0 18px;
+    }
+
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 900;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      height: 250px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      display: block;
+    }
+
+    .gallery-item::after {
+      content: "Voir l'image";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(227, 6, 19, 0.9);
+      font-weight: 900;
+      font-size: 0.8rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-item img {
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+      filter: saturate(1.05) contrast(1.08);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+      filter: brightness(0.75) saturate(1.2);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(1050px, 95vw);
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-line {
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .contact-line strong {
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .contact-line span {
+      color: var(--gray);
+    }
+
+    .footer {
+      padding: 55px 18px 25px;
+      border-top: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(227, 6, 19, 0.18), transparent 30%),
+        #050505;
+    }
+
+    .footer-grid {
+      max-width: 1240px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+      gap: 28px;
+    }
+
+    .footer h3,
+    .footer h4 {
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .footer p,
+    .footer button,
+    .footer a {
+      color: var(--gray);
+    }
+
+    .footer button {
+      display: block;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      margin: 8px 0;
+      transition: var(--transition);
+    }
+
+    .footer button:hover,
+    .footer a:hover {
+      color: var(--red);
+    }
+
+    .copyright {
+      max-width: 1240px;
+      margin: 35px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--gray);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-home { background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-about { background-image: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-events { background-image: url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-tickets { background-image: url("https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-register { background-image: url("https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-gallery { background-image: url("https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-sponsors { background-image: url("https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-safety { background-image: url("https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=80"); }
+    .hero-contact { background-image: url("https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1800&q=80"); }
+
+    @media (max-width: 1120px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 76px;
+        left: 18px;
+        right: 18px;
+        background: rgba(8,8,8,0.96);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 16px;
+        z-index: 998;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .mobile-menu.open {
+        display: grid;
+        gap: 6px;
+      }
+
+      .mobile-menu .nav-link,
+      .mobile-menu .nav-cta {
+        display: block;
+        width: 100%;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 1121px) {
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .split,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: 92vh;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-panel {
+        display: none;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-text {
+        margin-top: 14px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 12px 14px;
+      }
+
+      .brand span {
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding-top: 120px;
+        min-height: 86vh;
+      }
+
+      section {
+        padding: 65px 16px;
+      }
+
+      .form-grid,
+      .countdown {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item {
+        height: 230px;
+      }
+
+      .marquee-img {
+        width: 210px;
+        height: 125px;
+      }
+
+      .event-feature {
+        padding: 22px;
+      }
+
+      .copyright {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <div class="brand" data-page="home">
+        <div class="brand-mark"></div>
+        <span>Rasso Lubumbashi</span>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-link active" data-page="home">Accueil</button>
+        <button class="nav-link" data-page="about">À propos</button>
+        <button class="nav-link" data-page="events">Événements</button>
+        <button class="nav-link" data-page="tickets">Billetterie</button>
+        <button class="nav-link" data-page="register">Inscription véhicule</button>
+        <button class="nav-link" data-page="gallery">Galerie</button>
+        <button class="nav-link" data-page="sponsors">Sponsors</button>
+        <button class="nav-link" data-page="safety">Sécurité routière</button>
+        <button class="nav-link" data-page="contact">Contact</button>
+      </div>
+
+      <button class="nav-cta" data-page="tickets">Réserver</button>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="nav-link active" data-page="home">Accueil</button>
+      <button class="nav-link" data-page="about">À propos</button>
+      <button class="nav-link" data-page="events">Événements</button>
+      <button class="nav-link" data-page="tickets">Billetterie</button>
+      <button class="nav-link" data-page="register">Inscription véhicule</button>
+      <button class="nav-link" data-page="gallery">Galerie</button>
+      <button class="nav-link" data-page="sponsors">Sponsors & exposants</button>
+      <button class="nav-link" data-page="safety">Sécurité routière</button>
+      <button class="nav-link" data-page="contact">Contact</button>
+      <button class="nav-cta" data-page="tickets">Réserver un ticket</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page active" id="home">
+      <section class="hero hero-home">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Communauté automobile en RDC</div>
+            <h1>Rasso <span>Lubumbashi</span></h1>
+            <p>La passion automobile au cœur de Lubumbashi. Rassemblements, événements auto/moto, exposition, networking, contenus photo/vidéo et expériences premium pour les passionnés.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-page="tickets">Réserver un ticket</button>
+              <button class="btn btn-outline" data-page="sponsors">Devenir sponsor</button>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="panel-title">Prochain rendez-vous</div>
+            <div class="panel-list">
+              <div><span>Format</span><strong>Rassemblement auto/moto</strong></div>
+              <div><span>Ville</span><strong>Lubumbashi, RDC</strong></div>
+              <div><span>Expérience</span><strong>Show, VIP, stands</strong></div>
+              <div><span>Accès</span><strong>Billetterie en ligne</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="image-marquee-wrap">
+        <div class="marquee-row">
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Voiture sportive"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80" alt="Voiture premium"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=700&q=80" alt="Supercar"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=700&q=80" alt="Voiture de collection"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=700&q=80" alt="Voiture sur route"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=80" alt="Voiture sportive"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=700&q=80" alt="Voiture premium"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=700&q=80" alt="Supercar"></div>
+        </div>
+
+        <div class="marquee-row reverse">
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80" alt="Moto sportive"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1558981001-5864b3250a69?auto=format&fit=crop&w=700&q=80" alt="Moto premium"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=700&q=80" alt="Événement automobile"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=700&q=80" alt="Voiture rouge"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=700&q=80" alt="Conduite automobile"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80" alt="Moto sportive"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1558981001-5864b3250a69?auto=format&fit=crop&w=700&q=80" alt="Moto premium"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=700&q=80" alt="Événement automobile"></div>
+        </div>
+
+        <div class="marquee-row">
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=700&q=80" alt="Voiture sur route"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=700&q=80" alt="Voiture moderne"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=700&q=80" alt="Voiture sportive"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1562911791-c7a97b729ec5?auto=format&fit=crop&w=700&q=80" alt="Rassemblement automobile"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1511994477422-b69e44bd4ea9?auto=format&fit=crop&w=700&q=80" alt="Détail automobile"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=700&q=80" alt="Voiture sur route"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=700&q=80" alt="Voiture moderne"></div>
+          <div class="marquee-img"><img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=700&q=80" alt="Voiture sportive"></div>
+        </div>
+      </div>
+
+      <section>
+        <div class="container split">
+          <div class="reveal">
+            <div class="section-label">La communauté</div>
+            <h2 class="section-title">Une culture automobile qui rassemble</h2>
+            <p class="section-text">Rasso Lubumbashi réunit les passionnés d’automobiles et de motos autour d’événements structurés, d’expositions, de rencontres, de contenus visuels et d’initiatives qui valorisent la discipline, la passion et l’image de la culture automobile locale.</p>
+            <div class="section-actions" style="margin-top: 24px;">
+              <button class="btn btn-primary" data-page="register">Inscrire un véhicule</button>
+              <button class="btn btn-outline" data-page="gallery">Voir la galerie</button>
+            </div>
+          </div>
+
+          <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1200&q=80')"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="event-feature reveal">
+            <div class="section-label">Prochain événement</div>
+            <h2 class="section-title">Grand rassemblement automobile</h2>
+            <p class="section-text">Un rendez-vous conçu pour les passionnés, les marques, les exposants, les créateurs de contenus et les visiteurs qui veulent vivre une expérience automobile forte à Lubumbashi.</p>
+
+            <div class="countdown" id="countdownHome">
+              <div class="time-box"><strong id="days">00</strong><span>Jours</span></div>
+              <div class="time-box"><strong id="hours">00</strong><span>Heures</span></div>
+              <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+              <div class="time-box"><strong id="seconds">00</strong><span>Secondes</span></div>
+            </div>
+
+            <div class="section-actions" style="margin-top: 28px;">
+              <button class="btn btn-primary" data-page="events">Voir le programme</button>
+              <button class="btn btn-outline" data-page="tickets">Réserver maintenant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Chiffres clés</div>
+              <h2 class="section-title">Une communauté en mouvement</h2>
+            </div>
+            <p class="section-text">Des passionnés, des véhicules, des partenaires et une audience locale engagée autour d’un même univers automobile.</p>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card stat-card reveal"><div class="stat-number">4600+</div><p>Passionnés connectés</p></div>
+            <div class="card stat-card reveal"><div class="stat-number">25+</div><p>Événements et rencontres</p></div>
+            <div class="card stat-card reveal"><div class="stat-number">300+</div><p>Véhicules et motos</p></div>
+            <div class="card stat-card reveal"><div class="stat-number">20+</div><p>Partenaires et exposants</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Activités</div>
+              <h2 class="section-title">Tout l’univers Rasso</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card reveal"><h3>Rassemblement auto</h3><p>Rencontres entre passionnés, exposition de véhicules, échanges et ambiance automobile.</p></div>
+            <div class="card reveal"><h3>Exposition moto</h3><p>Valorisation des motos, clubs, pilotes et passionnés de deux-roues.</p></div>
+            <div class="card reveal"><h3>Photo et vidéo</h3><p>Contenus visuels pour mettre en avant les véhicules, les participants et l’événement.</p></div>
+            <div class="card reveal"><h3>Networking</h3><p>Rencontres entre marques, entrepreneurs, conducteurs, exposants et créateurs de contenus.</p></div>
+            <div class="card reveal"><h3>Stands partenaires</h3><p>Espaces dédiés aux entreprises, boutiques, services automobiles et marques locales.</p></div>
+            <div class="card reveal"><h3>Expérience VIP</h3><p>Accès premium, confort, visibilité et expérience renforcée pendant l’événement.</p></div>
+            <div class="card reveal"><h3>Sécurité routière</h3><p>Sensibilisation à une passion automobile responsable, encadrée et respectueuse.</p></div>
+            <div class="card reveal"><h3>Culture automobile</h3><p>Promotion d’une communauté disciplinée, moderne et reconnue à Lubumbashi.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="card reveal" style="text-align:center; padding:42px;">
+            <div class="section-label">Passez à l’action</div>
+            <h2 class="section-title">Rejoignez le mouvement automobile de Lubumbashi</h2>
+            <p class="section-text" style="margin:18px auto 26px;">Réservez votre ticket, inscrivez votre véhicule, devenez partenaire ou contactez l’équipe Rasso Lubumbashi pour participer au prochain événement.</p>
+            <div class="section-actions" style="justify-content:center;">
+              <button class="btn btn-primary" data-page="tickets">Réserver un ticket</button>
+              <button class="btn btn-outline" data-page="contact">Contacter l’équipe</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="about">
+      <section class="hero hero-about">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">À propos</div>
+            <h1>Une communauté <span>structurée</span></h1>
+            <p>Rasso Lubumbashi rassemble les passionnés d’automobiles et de motos autour d’une vision moderne, organisée et responsable de la culture automobile en RDC.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-page="register">Rejoindre avec son véhicule</button>
+              <button class="btn btn-outline" data-page="events">Voir les événements</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Notre identité</div>
+            <div class="panel-list">
+              <div><span>Passion</span><strong>Auto et moto</strong></div>
+              <div><span>Base</span><strong>Lubumbashi</strong></div>
+              <div><span>Approche</span><strong>Organisation premium</strong></div>
+              <div><span>Engagement</span><strong>Sécurité routière</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container split">
+          <div class="image-card reveal" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80')"></div>
+          <div class="reveal">
+            <div class="section-label">Rasso Lubumbashi</div>
+            <h2 class="section-title">La passion automobile avec discipline</h2>
+            <p class="section-text">Rasso Lubumbashi est une communauté dynamique qui valorise les propriétaires de véhicules, les amateurs de motos, les passionnés de tuning, les créateurs de contenus, les marques partenaires et les visiteurs à travers des événements organisés avec sérieux.</p>
+            <p class="section-text" style="margin-top:16px;">Notre objectif est de donner plus de visibilité à la culture automobile locale, d’encourager les rencontres entre passionnés et de construire une expérience crédible, propre et professionnelle autour de l’automobile à Lubumbashi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="grid grid-3">
+            <div class="card reveal"><h3>Mission</h3><p>Créer des événements automobiles de qualité, rassembler les passionnés, valoriser les véhicules et promouvoir une passion responsable.</p></div>
+            <div class="card reveal"><h3>Vision</h3><p>Devenir une référence automobile à Lubumbashi et en RDC grâce à une communauté forte, moderne et respectée.</p></div>
+            <div class="card reveal"><h3>Valeurs</h3><p>Passion, discipline, respect, organisation, sécurité, visibilité, collaboration et professionnalisme.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Pourquoi rejoindre</div>
+              <h2 class="section-title">Une communauté qui donne de la valeur</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card reveal"><h3>Visibilité</h3><p>Mettez en avant votre voiture, votre moto, votre marque ou votre activité dans un cadre automobile professionnel.</p></div>
+            <div class="card reveal"><h3>Rencontres</h3><p>Échangez avec des passionnés, des entrepreneurs, des exposants et des créateurs de contenus.</p></div>
+            <div class="card reveal"><h3>Expérience</h3><p>Participez à des événements qui combinent exposition, ambiance, shooting, parade et culture automobile.</p></div>
+            <div class="card reveal"><h3>Organisation</h3><p>Bénéficiez d’un cadre plus propre, plus structuré et plus crédible pour vivre la passion automobile.</p></div>
+            <div class="card reveal"><h3>Contenu</h3><p>Profitez de photos, vidéos et contenus conçus pour valoriser les participants et les véhicules.</p></div>
+            <div class="card reveal"><h3>Responsabilité</h3><p>Rejoignez une communauté qui défend la sécurité routière et le respect du public.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="events">
+      <section class="hero hero-events">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Événements</div>
+            <h1>Le show <span>automobile</span></h1>
+            <p>Des événements auto/moto pensés pour créer de l’impact, réunir les passionnés, valoriser les véhicules et offrir une expérience forte à Lubumbashi.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-page="tickets">Réserver maintenant</button>
+              <button class="btn btn-outline" data-page="register">Inscrire un véhicule</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Programme général</div>
+            <div class="panel-list">
+              <div><span>Accueil</span><strong>Participants</strong></div>
+              <div><span>Cortège</span><strong>Départ encadré</strong></div>
+              <div><span>Exposition</span><strong>Auto et moto</strong></div>
+              <div><span>Clôture</span><strong>Fin officielle</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="event-feature reveal">
+            <div class="section-label">Prochain grand événement</div>
+            <h2 class="section-title">Rasso Lubumbashi Auto Show</h2>
+            <div class="grid grid-2" style="margin-top:24px;">
+              <div class="card">
+                <h3>Informations</h3>
+                <ul>
+                  <li>Date : à modifier</li>
+                  <li>Lieu : à modifier</li>
+                  <li>Heure de départ : à modifier</li>
+                  <li>Heure d’arrivée : à modifier</li>
+                  <li>Ville : Lubumbashi, RDC</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Programme général</h3>
+                <ul>
+                  <li>Accueil des participants</li>
+                  <li>Départ du cortège</li>
+                  <li>Exposition auto/moto</li>
+                  <li>Animations, stands et expérience VIP</li>
+                  <li>Shooting photo/vidéo et sensibilisation</li>
+                </ul>
+              </div>
+            </div>
+            <div class="section-actions" style="margin-top:26px;">
+              <button class="btn btn-primary" data-page="tickets">Réserver maintenant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Timeline</div>
+              <h2 class="section-title">Déroulement de l’événement</h2>
+            </div>
+          </div>
+
+          <div class="timeline reveal">
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Accueil des participants</h3><p>Orientation, contrôle, installation des véhicules et préparation du programme.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Départ du cortège</h3><p>Départ encadré pour une présence automobile forte et organisée.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Exposition auto/moto</h3><p>Mise en avant des voitures, motos, véhicules tuning, sport, classiques et spéciaux.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Animations</h3><p>Moments d’ambiance, présentations, interactions et contenus pour le public.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Stands</h3><p>Espaces partenaires, exposants, marques et services liés à l’automobile.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Expérience VIP</h3><p>Zone premium, confort, visibilité et expérience exclusive.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Shooting photo/vidéo</h3><p>Création de contenus visuels pour les véhicules, participants, partenaires et réseaux sociaux.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Sensibilisation sécurité routière</h3><p>Message responsable autour du respect, de la discipline et de la prévention.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><h3>Clôture</h3><p>Fin officielle, remerciements, contenus finaux et orientation des participants.</p></div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="tickets">
+      <section class="hero hero-tickets">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Billetterie</div>
+            <h1>Réservez votre <span>accès</span></h1>
+            <p>Choisissez votre ticket et préparez votre présence au prochain rassemblement automobile Rasso Lubumbashi.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#ticketForm">Choisir un ticket</a>
+              <button class="btn btn-outline" data-page="events">Voir le programme</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Tickets disponibles</div>
+            <div class="panel-list">
+              <div><span>Standard</span><strong>Accès événement</strong></div>
+              <div><span>VIP</span><strong>Expérience premium</strong></div>
+              <div><span>Groupe</span><strong>Accès collectif</strong></div>
+              <div><span>Sponsor</span><strong>Accès exposant</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Types de tickets</div>
+              <h2 class="section-title">Choisissez votre accès</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card reveal">
+              <h3>Standard</h3>
+              <div class="price">Prix à modifier</div>
+              <ul>
+                <li>Accès à l’événement</li>
+                <li>Accès exposition auto/moto</li>
+                <li>Accès animations générales</li>
+              </ul>
+              <button class="btn btn-primary choose-ticket" data-ticket="Standard" style="margin-top:18px;">Choisir ce ticket</button>
+            </div>
+
+            <div class="card reveal">
+              <h3>VIP</h3>
+              <div class="price">Prix à modifier</div>
+              <ul>
+                <li>Accès événement</li>
+                <li>Zone VIP</li>
+                <li>Confort premium</li>
+                <li>Priorité sur certaines expériences</li>
+              </ul>
+              <button class="btn btn-primary choose-ticket" data-ticket="VIP" style="margin-top:18px;">Choisir ce ticket</button>
+            </div>
+
+            <div class="card reveal">
+              <h3>Pass Groupe</h3>
+              <div class="price">Prix à modifier</div>
+              <ul>
+                <li>Accès pour plusieurs personnes</li>
+                <li>Gestion simplifiée</li>
+                <li>Idéal pour clubs et groupes</li>
+              </ul>
+              <button class="btn btn-primary choose-ticket" data-ticket="Pass Groupe" style="margin-top:18px;">Choisir ce ticket</button>
+            </div>
+
+            <div class="card reveal">
+              <h3>Pass Sponsor/Exposant</h3>
+              <div class="price">Prix à modifier</div>
+              <ul>
+                <li>Accès professionnel</li>
+                <li>Présence stand</li>
+                <li>Visibilité événementielle</li>
+                <li>Contact direct avec la communauté</li>
+              </ul>
+              <button class="btn btn-primary choose-ticket" data-ticket="Pass Sponsor/Exposant" style="margin-top:18px;">Choisir ce ticket</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ticketForm">
+        <div class="container">
+          <div class="form-box reveal">
+            <div class="section-label">Réservation</div>
+            <h2 class="section-title">Formulaire de billetterie</h2>
+            <p class="form-note">Remplissez les informations ci-dessous. Le message sera préparé automatiquement sur WhatsApp après validation.</p>
+
+            <form id="bookingForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bookingName">Nom complet</label>
+                  <input id="bookingName" required placeholder="Votre nom complet">
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingPhone">Numéro WhatsApp</label>
+                  <input id="bookingPhone" required placeholder="Votre numéro WhatsApp">
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingTicket">Type de ticket</label>
+                  <select id="bookingTicket" required>
+                    <option value="">Sélectionner</option>
+                    <option>Standard</option>
+                    <option>VIP</option>
+                    <option>Pass Groupe</option>
+                    <option>Pass Sponsor/Exposant</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingQty">Nombre de tickets</label>
+                  <input id="bookingQty" type="number" min="1" required placeholder="Exemple : 2">
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingPayment">Mode de paiement</label>
+                  <select id="bookingPayment" required>
+                    <option value="">Sélectionner</option>
+                    <option>Mobile Money</option>
+                    <option>Espèces</option>
+                    <option>Virement</option>
+                    <option>À confirmer</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="bookingMessage">Message complémentaire</label>
+                  <textarea id="bookingMessage" placeholder="Votre message"></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="margin-top:20px;">Envoyer sur WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="register">
+      <section class="hero hero-register">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Inscription véhicule</div>
+            <h1>Exposez votre <span>machine</span></h1>
+            <p>Inscrivez votre voiture ou votre moto pour participer à l’exposition, à la parade, au shooting ou aux activités du prochain événement Rasso Lubumbashi.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#vehicleForm">Inscrire maintenant</a>
+              <button class="btn btn-outline" data-page="gallery">Voir la galerie</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Catégories</div>
+            <div class="panel-list">
+              <div><span>Auto</span><strong>Sport, classique, tuning</strong></div>
+              <div><span>Moto</span><strong>Deux-roues premium</strong></div>
+              <div><span>Participation</span><strong>Exposition, parade</strong></div>
+              <div><span>Contenu</span><strong>Photo et vidéo</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vehicleForm">
+        <div class="container">
+          <div class="form-box reveal">
+            <div class="section-label">Participation</div>
+            <h2 class="section-title">Formulaire d’inscription véhicule</h2>
+            <p class="form-note">Les informations seront envoyées automatiquement à l’équipe Rasso Lubumbashi via WhatsApp après validation.</p>
+
+            <form id="vehicleRegistrationForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ownerName">Nom du propriétaire</label>
+                  <input id="ownerName" required placeholder="Nom complet">
+                </div>
+
+                <div class="form-group">
+                  <label for="ownerPhone">Téléphone</label>
+                  <input id="ownerPhone" required placeholder="Numéro de téléphone">
+                </div>
+
+                <div class="form-group">
+                  <label for="vehicleType">Type de véhicule</label>
+                  <select id="vehicleType" required>
+                    <option value="">Sélectionner</option>
+                    <option>Voiture</option>
+                    <option>Moto</option>
+                    <option>Autre</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="vehicleBrand">Marque</label>
+                  <input id="vehicleBrand" required placeholder="Exemple : Toyota, BMW, Mercedes">
+                </div>
+
+                <div class="form-group">
+                  <label for="vehicleModel">Modèle</label>
+                  <input id="vehicleModel" required placeholder="Modèle du véhicule">
+                </div>
+
+                <div class="form-group">
+                  <label for="vehicleColor">Couleur</label>
+                  <input id="vehicleColor" required placeholder="Couleur du véhicule">
+                </div>
+
+                <div class="form-group">
+                  <label for="vehiclePlate">Plaque si nécessaire</label>
+                  <input id="vehiclePlate" placeholder="Plaque ou référence">
+                </div>
+
+                <div class="form-group">
+                  <label for="vehicleCategory">Catégorie</label>
+                  <select id="vehicleCategory" required>
+                    <option value="">Sélectionner</option>
+                    <option>Voiture</option>
+                    <option>Moto</option>
+                    <option>Tuning</option>
+                    <option>Sport</option>
+                    <option>Classique</option>
+                    <option>Autre</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="vehicleParticipation">Participation souhaitée</label>
+                  <select id="vehicleParticipation" required>
+                    <option value="">Sélectionner</option>
+                    <option>Exposition</option>
+                    <option>Parade</option>
+                    <option>Shooting</option>
+                    <option>Concours</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="margin-top:20px;">Envoyer sur WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="gallery">
+      <section class="hero hero-gallery">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Galerie</div>
+            <h1>Images de <span>passion</span></h1>
+            <p>Explorez l’univers visuel de Rasso Lubumbashi : voitures, motos, ambiance, événements, VIP et moments forts de la communauté automobile.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-page="register">Inscrire un véhicule</button>
+              <button class="btn btn-outline" data-page="contact">Nous contacter</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Univers visuel</div>
+            <div class="panel-list">
+              <div><span>Voitures</span><strong>Sport et premium</strong></div>
+              <div><span>Motos</span><strong>Deux-roues</strong></div>
+              <div><span>Ambiance</span><strong>Communauté</strong></div>
+              <div><span>VIP</span><strong>Expérience premium</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Photos</div>
+              <h2 class="section-title">Galerie premium</h2>
+            </div>
+          </div>
+
+          <div class="gallery-filters reveal">
+            <button class="filter-btn active" data-filter="all">Tous</button>
+            <button class="filter-btn" data-filter="cars">Voitures</button>
+            <button class="filter-btn" data-filter="motos">Motos</button>
+            <button class="filter-btn" data-filter="events">Événements</button>
+            <button class="filter-btn" data-filter="ambiance">Ambiance</button>
+            <button class="filter-btn" data-filter="vip">VIP</button>
+          </div>
+
+          <div class="gallery-grid reveal">
+            <div class="gallery-item" data-category="cars"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Voiture sportive"></div>
+            <div class="gallery-item" data-category="cars"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80" alt="Voiture premium"></div>
+            <div class="gallery-item" data-category="motos"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80" alt="Moto sportive"></div>
+            <div class="gallery-item" data-category="events"><img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=900&q=80" alt="Événement automobile"></div>
+            <div class="gallery-item" data-category="ambiance"><img src="https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=900&q=80" alt="Ambiance automobile"></div>
+            <div class="gallery-item" data-category="vip"><img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80" alt="Expérience VIP automobile"></div>
+            <div class="gallery-item" data-category="cars"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=80" alt="Voiture rouge"></div>
+            <div class="gallery-item" data-category="motos"><img src="https://images.unsplash.com/photo-1558981001-5864b3250a69?auto=format&fit=crop&w=900&q=80" alt="Moto premium"></div>
+            <div class="gallery-item" data-category="events"><img src="https://images.unsplash.com/photo-1562911791-c7a97b729ec5?auto=format&fit=crop&w=900&q=80" alt="Rassemblement automobile"></div>
+            <div class="gallery-item" data-category="ambiance"><img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=900&q=80" alt="Route automobile"></div>
+            <div class="gallery-item" data-category="vip"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80" alt="Automobile premium"></div>
+            <div class="gallery-item" data-category="cars"><img src="https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=900&q=80" alt="Voiture de sport"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="sponsors">
+      <section class="hero hero-sponsors">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Sponsors & exposants</div>
+            <h1>Associez votre marque au <span>mouvement</span></h1>
+            <p>Devenez sponsor, exposant, partenaire média ou stand professionnel et profitez d’une visibilité ciblée auprès d’une communauté automobile engagée.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#sponsorForm">Devenir sponsor</a>
+              <button class="btn btn-outline" data-page="contact">Contacter l’équipe</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Opportunités</div>
+            <div class="panel-list">
+              <div><span>Visibilité</span><strong>Audience ciblée</strong></div>
+              <div><span>Stand</span><strong>Présence terrain</strong></div>
+              <div><span>Digital</span><strong>Réseaux sociaux</strong></div>
+              <div><span>Image</span><strong>Marque dynamique</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Avantages</div>
+              <h2 class="section-title">Pourquoi devenir partenaire</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card reveal"><h3>Visibilité ciblée</h3><p>Votre marque est présentée à une communauté jeune, active, passionnée et attentive à l’univers automobile.</p></div>
+            <div class="card reveal"><h3>Communication</h3><p>Présence sur les supports de communication, publications, contenus et annonces autour de l’événement.</p></div>
+            <div class="card reveal"><h3>Stand événementiel</h3><p>Possibilité de présenter vos produits, services ou offres directement pendant l’événement.</p></div>
+            <div class="card reveal"><h3>Visibilité digitale</h3><p>Association à la communauté Rasso Lubumbashi sur Instagram, WhatsApp et les supports numériques.</p></div>
+            <div class="card reveal"><h3>Image professionnelle</h3><p>Votre entreprise s’associe à un événement organisé, moderne, dynamique et crédible.</p></div>
+            <div class="card reveal"><h3>Contact direct</h3><p>Rencontrez des visiteurs, conducteurs, passionnés, créateurs et potentiels clients.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Packs sponsors</div>
+              <h2 class="section-title">Choisissez votre niveau de visibilité</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card reveal"><h3>Pack Bronze</h3><div class="price">À modifier</div><ul><li>Mention partenaire</li><li>Présence digitale</li><li>Visibilité basique</li></ul></div>
+            <div class="card reveal"><h3>Pack Silver</h3><div class="price">À modifier</div><ul><li>Visibilité renforcée</li><li>Mention sur supports</li><li>Publication dédiée</li></ul></div>
+            <div class="card reveal"><h3>Pack Gold</h3><div class="price">À modifier</div><ul><li>Présence premium</li><li>Stand événementiel</li><li>Visibilité sur contenus</li></ul></div>
+            <div class="card reveal"><h3>Pack Premium</h3><div class="price">À modifier</div><ul><li>Visibilité maximale</li><li>Stand prioritaire</li><li>Association forte à l’événement</li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sponsorForm">
+        <div class="container">
+          <div class="form-box reveal">
+            <div class="section-label">Demande professionnelle</div>
+            <h2 class="section-title">Formulaire sponsor ou exposant</h2>
+            <p class="form-note">Envoyez votre demande. L’équipe Rasso Lubumbashi vous répondra pour préciser les modalités de participation.</p>
+
+            <form id="sponsorRequestForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="companyName">Nom de l’entreprise</label>
+                  <input id="companyName" required placeholder="Nom de votre entreprise">
+                </div>
+
+                <div class="form-group">
+                  <label for="businessSector">Secteur d’activité</label>
+                  <input id="businessSector" required placeholder="Exemple : automobile, restauration, média">
+                </div>
+
+                <div class="form-group">
+                  <label for="managerName">Nom du responsable</label>
+                  <input id="managerName" required placeholder="Nom complet">
+                </div>
+
+                <div class="form-group">
+                  <label for="sponsorPhone">Téléphone</label>
+                  <input id="sponsorPhone" required placeholder="Numéro de téléphone">
+                </div>
+
+                <div class="form-group full">
+                  <label for="participationType">Type de participation</label>
+                  <select id="participationType" required>
+                    <option value="">Sélectionner</option>
+                    <option>Sponsor</option>
+                    <option>Exposant</option>
+                    <option>Partenaire média</option>
+                    <option>Stand</option>
+                    <option>Autre</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="sponsorMessage">Message</label>
+                  <textarea id="sponsorMessage" required placeholder="Présentez votre besoin"></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="margin-top:20px;">Envoyer sur WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="safety">
+      <section class="hero hero-safety">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Sécurité routière</div>
+            <h1>Une passion <span>responsable</span></h1>
+            <p>Rasso Lubumbashi encourage une culture automobile disciplinée, respectueuse du public, des participants et des règles de sécurité.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-page="events">Voir nos événements</button>
+              <button class="btn btn-outline" data-page="contact">Contacter l’équipe</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Engagement</div>
+            <div class="panel-list">
+              <div><span>Discipline</span><strong>Conduite encadrée</strong></div>
+              <div><span>Respect</span><strong>Public et participants</strong></div>
+              <div><span>Prévention</span><strong>Jeunes conducteurs</strong></div>
+              <div><span>Image</span><strong>Passion responsable</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="section-label">Responsabilité</div>
+              <h2 class="section-title">Notre engagement routier</h2>
+            </div>
+            <p class="section-text">La passion automobile doit rester encadrée, respectueuse et responsable. Rasso Lubumbashi met en avant une conduite plus disciplinée et une meilleure sensibilisation des passionnés.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="card reveal"><h3>Conduite responsable</h3><p>Encourager les participants à adopter une conduite maîtrisée, respectueuse des règles et adaptée à l’environnement.</p></div>
+            <div class="card reveal"><h3>Respect des participants</h3><p>Maintenir une ambiance organisée où chaque conducteur, motard, visiteur et membre de l’équipe est respecté.</p></div>
+            <div class="card reveal"><h3>Respect du public</h3><p>Préserver la sécurité des visiteurs, riverains, familles et spectateurs pendant les activités.</p></div>
+            <div class="card reveal"><h3>Encadrement des cortèges</h3><p>Structurer les déplacements groupés pour éviter les comportements désordonnés et réduire les risques.</p></div>
+            <div class="card reveal"><h3>Sensibilisation des jeunes conducteurs</h3><p>Transmettre un message clair : la puissance d’un véhicule doit toujours s’accompagner de maîtrise et de responsabilité.</p></div>
+            <div class="card reveal"><h3>Prévention des comportements dangereux</h3><p>Décourager les pratiques risquées, les excès, les provocations et les comportements qui nuisent à l’image de la communauté.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="contact">
+      <section class="hero hero-contact">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-kicker">Contact</div>
+            <h1>Parlez avec <span>l’équipe</span></h1>
+            <p>Contactez Rasso Lubumbashi pour réserver, inscrire un véhicule, devenir sponsor, exposer votre marque ou obtenir plus d’informations.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contactFormSection">Envoyer un message</a>
+              <button class="btn btn-outline" data-page="tickets">Réserver un ticket</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-title">Coordonnées</div>
+            <div class="panel-list">
+              <div><span>WhatsApp</span><strong>À remplacer</strong></div>
+              <div><span>Instagram</span><strong>@club_rasso</strong></div>
+              <div><span>Ville</span><strong>Lubumbashi, RDC</strong></div>
+              <div><span>Objet</span><strong>Auto, moto, événement</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contactFormSection">
+        <div class="container split">
+          <div class="reveal">
+            <div class="section-label">Coordonnées</div>
+            <h2 class="section-title">Restons connectés</h2>
+            <div class="contact-list" style="margin-top:24px;">
+              <div class="contact-line"><strong>WhatsApp</strong><span>À remplacer</span></div>
+              <div class="contact-line"><strong>Instagram</strong><span>@club_rasso</span></div>
+              <div class="contact-line"><strong>Ville</strong><span>Lubumbashi, RDC</span></div>
+            </div>
+          </div>
+
+          <div class="form-box reveal">
+            <div class="section-label">Message</div>
+            <h2 class="section-title">Formulaire de contact</h2>
+
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">Nom</label>
+                  <input id="contactName" required placeholder="Votre nom">
+                </div>
+
+                <div class="form-group">
+                  <label for="contactPhone">Téléphone</label>
+                  <input id="contactPhone" required placeholder="Votre téléphone">
+                </div>
+
+                <div class="form-group full">
+                  <label for="contactSubject">Sujet</label>
+                  <input id="contactSubject" required placeholder="Sujet du message">
+                </div>
+
+                <div class="form-group full">
+                  <label for="contactMessage">Message</label>
+                  <textarea id="contactMessage" required placeholder="Votre message"></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="margin-top:20px;">Envoyer sur WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">×</button>
+    <img id="lightboxImage" src="" alt="Image agrandie">
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>Rasso Lubumbashi</h3>
+        <p>Communauté automobile basée à Lubumbashi en RDC. Rassemblements auto/moto, expositions, networking, contenus visuels, partenaires, expériences VIP et sécurité routière.</p>
+      </div>
+
+      <div>
+        <h4>Navigation</h4>
+        <button data-page="home">Accueil</button>
+        <button data-page="about">À propos</button>
+        <button data-page="events">Événements</button>
+        <button data-page="tickets">Billetterie</button>
+      </div>
+
+      <div>
+        <h4>Participer</h4>
+        <button data-page="register">Inscription véhicule</button>
+        <button data-page="sponsors">Sponsors & exposants</button>
+        <button data-page="safety">Sécurité routière</button>
+        <button data-page="contact">Contact</button>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <p>WhatsApp : à remplacer</p>
+        <p>Instagram : @club_rasso</p>
+        <p>Ville : Lubumbashi, RDC</p>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>Rasso Lubumbashi. Tous droits réservés.</span>
+      <span>Communauté automobile à Lubumbashi, RDC.</span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "243000000000";
+    const EVENT_DATE = new Date("2026-12-20T15:00:00").getTime();
+
+    const pages = document.querySelectorAll(".page");
+    const navButtons = document.querySelectorAll("[data-page]");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    function showPage(pageId) {
+      pages.forEach(page => page.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+
+      mobileMenu.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      setTimeout(() => {
+        revealOnScroll();
+      }, 120);
+    }
+
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const pageId = button.dataset.page;
+        if (pageId) showPage(pageId);
+      });
+    });
+
+    menuToggle.addEventListener("click", () => {
+      mobileMenu.classList.toggle("open");
+      document.body.classList.toggle("menu-open");
+    });
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = EVENT_DATE - now;
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+
+      if (!daysEl) return;
+
+      if (distance <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    function encodeMessage(message) {
+      return encodeURIComponent(message);
+    }
+
+    function openWhatsApp(message) {
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeMessage(message);
+      window.open(url, "_blank");
+    }
+
+    function formValue(id) {
+      const element = document.getElementById(id);
+      return element ? element.value.trim() : "";
+    }
+
+    document.querySelectorAll(".choose-ticket").forEach(button => {
+      button.addEventListener("click", () => {
+        showPage("tickets");
+        setTimeout(() => {
+          const ticket = document.getElementById("bookingTicket");
+          const form = document.getElementById("ticketForm");
+          ticket.value = button.dataset.ticket;
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 180);
+      });
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+      }
+
+      const message =
+        "Bonjour Rasso Lubumbashi, je souhaite réserver un ticket.%0A%0A" +
+        "Nom complet : " + formValue("bookingName") + "%0A" +
+        "Numéro WhatsApp : " + formValue("bookingPhone") + "%0A" +
+        "Type de ticket : " + formValue("bookingTicket") + "%0A" +
+        "Nombre de tickets : " + formValue("bookingQty") + "%0A" +
+        "Mode de paiement : " + formValue("bookingPayment") + "%0A" +
+        "Message complémentaire : " + formValue("bookingMessage") + "%0A%0A" +
+        "Réservation effectuée à partir du site internet de Rasso Lubumbashi.";
+
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank");
+    });
+
+    document.getElementById("vehicleRegistrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+      }
+
+      const message =
+        "Bonjour Rasso Lubumbashi, je souhaite inscrire mon véhicule.%0A%0A" +
+        "Nom du propriétaire : " + formValue("ownerName") + "%0A" +
+        "Téléphone : " + formValue("ownerPhone") + "%0A" +
+        "Type de véhicule : " + formValue("vehicleType") + "%0A" +
+        "Marque : " + formValue("vehicleBrand") + "%0A" +
+        "Modèle : " + formValue("vehicleModel") + "%0A" +
+        "Couleur : " + formValue("vehicleColor") + "%0A" +
+        "Plaque si nécessaire : " + formValue("vehiclePlate") + "%0A" +
+        "Catégorie : " + formValue("vehicleCategory") + "%0A" +
+        "Participation souhaitée : " + formValue("vehicleParticipation") + "%0A%0A" +
+        "Demande envoyée à partir du site internet de Rasso Lubumbashi.";
+
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank");
+    });
+
+    document.getElementById("sponsorRequestForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+      }
+
+      const message =
+        "Bonjour Rasso Lubumbashi, je souhaite faire une demande sponsor ou exposant.%0A%0A" +
+        "Nom de l’entreprise : " + formValue("companyName") + "%0A" +
+        "Secteur d’activité : " + formValue("businessSector") + "%0A" +
+        "Nom du responsable : " + formValue("managerName") + "%0A" +
+        "Téléphone : " + formValue("sponsorPhone") + "%0A" +
+        "Type de participation : " + formValue("participationType") + "%0A" +
+        "Message : " + formValue("sponsorMessage") + "%0A%0A" +
+        "Demande envoyée à partir du site internet de Rasso Lubumbashi.";
+
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+      }
+
+      const message =
+        "Bonjour Rasso Lubumbashi, je vous contacte depuis le site internet.%0A%0A" +
+        "Nom : " + formValue("contactName") + "%0A" +
+        "Téléphone : " + formValue("contactPhone") + "%0A" +
+        "Sujet : " + formValue("contactSubject") + "%0A" +
+        "Message : " + formValue("contactMessage") + "%0A%0A" +
+        "Message envoyé à partir du site internet de Rasso Lubumbashi.";
+
+      window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message, "_blank");
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        galleryItems.forEach(item => {
+          const match = filter === "all" || item.dataset.category === filter;
+          item.style.display = match ? "block" : "none";
+        });
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    galleryItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        lightboxImage.src = img.src;
+        lightboxImage.alt = img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove("open");
+        lightboxImage.src = "";
+      }
+    });
+
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll(".page.active .reveal");
+      const windowHeight = window.innerHeight;
+
+      reveals.forEach(element => {
+        const top = element.getBoundingClientRect().top;
+        if (top < windowHeight - 80) {
+          element.classList.add("visible");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
